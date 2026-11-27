@@ -56,7 +56,7 @@ off-state visibility on a light menu bar, and the menu's B/s readout.
 
 - Six governance files at repo root, per `Marcus1571/governance` conventions.
   Generic content only — no real hostnames/IPs/infra names in any of them.
-- Every pushed code change is a release (item 6 of USER.md's sequence): version bump,
+- Every pushed code change is a release (`GOVERNANCE.md`'s "Release sequence"): version bump,
   CHANGELOG entry, `STATUS.md`/`KB.md` sync, tag, GitHub Release, push.
 - **macOS release additions since v0.5.0** (after the version+docs commit, before
   `gh release create`): `scripts/make-dmg.sh <version> "Developer ID"` (signs and
