@@ -1,5 +1,9 @@
 # STATUS.md
 
+**0.12.2 released** (2026-12-28): stuck-tooltip watchdog. The operator reported the icon's tooltip staying on screen and never going away. Cause (hypothesis, consistent with the report's screenshot: tooltip far from the icon): macOS 27 moves the status icon away under a still cursor (dotbar, a neighbour like UsageBar changing width), and the app never gets the mouse-exit. A 1 s timer now hides our tooltip panels while the cursor is over none of our windows; the tooltip is also set once instead of at 33 Hz. Full sequence: notarized + stapled DMG, tag `0.12.2`, GitHub Release, appcast, installed to `/Applications`. Verified live: hovering the icon still shows the tooltip and it stays up while hovered. **Not reproduced:** the original stuck state itself. The operator's eyes decide whether stuck labels are gone.
+
+**0.12.1 released** (2026-11-17): TierButton refuses first responder (focus-ring bleed fix, see CHANGELOG).
+
 **0.12.0 released** (2026-11-17): About page redesigned to the heat-warning panel card style (operator request, same design language as NeverSleep 0.15.0): icon header (icon 52 pt, leading-aligned) + three cards (♥ Support with QR/tiers/link/caption, 🐞 Report a Bug, 📄 License & code) + tagline footer; window 316 pt wide. Full sequence, released, notarized. E2E: About opened and verified.
 
 ## Where the project stands right now
