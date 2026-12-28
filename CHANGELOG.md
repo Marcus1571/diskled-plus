@@ -1,5 +1,14 @@
 # CHANGELOG.md
 
+## [0.12.2] — 2026-12-28: stuck tooltips go away by themselves
+
+Version bump: patch (bug fix). Bundle version (`Scripts/make-app.sh`) 0.12.1 → 0.12.2 (build 1201 → 1202).
+
+**Fixed (operator report: the icon's tooltip stays on screen and never goes away)**
+- `Sources/DiskLEDPlus/AppDelegate.swift` — two changes:
+  - **Stuck-tooltip watchdog** (`startTooltipWatchdog`, 1 s timer): when the status icon moves away under a still cursor (dotbar pushing or seating icons, a neighbour such as UsageBar changing width), macOS 27 never tells the app the mouse left, and AppKit's tooltip window (`NSToolTipPanel`) stays up indefinitely. Measured live before the fix: a 228×21 tooltip window at tooltip level, owned by DiskLED-plus, far from its icon. The watchdog hides our visible tooltip panels whenever the cursor is over none of our windows (the status item's own `NSStatusBarWindow` is one of `NSApp.windows`, verified), so a real hover still shows the tooltip normally. The private class is matched by name; if Apple renames it the watchdog goes quiet.
+  - **Tooltip set once at launch** instead of in `render(_:)`: it was re-assigned on every LED state change (up to 33 Hz), re-registering the tooltip each time.
+
 ## [0.12.1] — 2026-11-17: TierButton refuses first responder (focus-ring "bleed" fix)
 
 Version bump: patch. Bundle version (`Scripts/make-app.sh`) 0.12.0 → 0.12.1 (build 1200 → 1201).
