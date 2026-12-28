@@ -63,7 +63,12 @@ off-state visibility on a light menu bar, and the menu's B/s readout.
   notarizes — requires the Developer ID keychain cert and the `diskledplus-notary`
   notary profile; stapling included), then `scripts/make-appcast.sh <version>`
   (regenerates `appcast.xml`, committed in the release commit), then upload the
-  DMG as the GitHub Release asset. Push order matters: tag + release (asset live)
+  DMG as the GitHub Release asset.
+  **Tags are `vX.Y.Z`** (`git tag v0.12.4`, `gh release create v0.12.4 …`): `make-appcast.sh`
+  writes the enclosure URL as `releases/download/v<version>/…`. 0.11.0–0.12.4 were tagged without
+  the `v`, so Sparkle's download 404'd and self-update was broken from 2026-11-16 until those
+  releases were moved to `v` tags on 2026-12-28. After every release, `curl -sL` the appcast's
+  enclosure URL and expect HTTP 200. Push order matters: tag + release (asset live)
   before `git push origin main`, so the appcast's enclosure URL is valid once
   main's feeder readers see it.
 - Commit identity for agent-made commits here: "Hermes LT <hermes-lt@legba.local>"
