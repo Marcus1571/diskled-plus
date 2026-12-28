@@ -75,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // logging is spammy by design — it exists to verify cadence and burst behavior.
     private let debugTrace = ProcessInfo.processInfo.environment["DISKLED_DEBUG"] == "1"
     private var lastBeatAt: DispatchTime?
+    private var tooltipWatchdog: Timer?
 
     /// True when running from a proper .app bundle (vs. the bare release binary).
     private var isBundled: Bool {
@@ -125,6 +126,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         buildMenu()
         render(.off)
+        // Set once: re-setting it on every LED change (up to 33 Hz) re-registered the tooltip each time.
+        statusItem.button?.toolTip = "DiskLED-plus — green: reads, red: writes"
+        startTooltipWatchdog()
         appearanceObservation = NSApp.observe(\.effectiveAppearance, options: []) { [weak self] _, _ in
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
@@ -198,7 +202,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func render(_ state: LEDState) {
         lastRenderedState = state
         statusItem.button?.image = renderer.icon(for: state, brightnessPercent: brightnessPercent, layout: layout)
-        statusItem.button?.toolTip = "DiskLED-plus — green: reads, red: writes"
+    }
+
+    /// Stuck-tooltip watchdog. macOS 27 can leave a status-item tooltip on screen for good when the
+    /// icon moves away under a still cursor (dotbar pushing/seating icons, a neighbour changing width):
+    /// AppKit never sees the mouse leave. Once a second, our visible tooltip panels are hidden while
+    /// the cursor is over none of our windows (the status item's window is one of NSApp.windows).
+    private func startTooltipWatchdog() {
+        let t = Timer(timeInterval: 1, repeats: true) { _ in
+            let p = NSEvent.mouseLocation
+            // shortcut: matches AppKit's private NSToolTipPanel by name; if Apple renames it, stuck tips return.
+            let isTip = { (w: NSWindow) in String(describing: type(of: w)).contains("ToolTip") }
+            let wins = NSApp.windows.filter { $0.isVisible }
+            guard !wins.contains(where: { !isTip($0) && $0.frame.contains(p) }) else { return }
+            wins.filter(isTip).forEach { $0.orderOut(nil) }
+        }
+        RunLoop.main.add(t, forMode: .common)
+        tooltipWatchdog = t
     }
 
     // MARK: - Preferences application (from Settings window or menu)
