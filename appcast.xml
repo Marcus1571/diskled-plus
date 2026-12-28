@@ -6,14 +6,14 @@
     <description>Most recent DiskLED-plus releases.</description>
     <language>en</language>
     <item>
-      <title>Version 0.12.3</title>
-      <pubDate>Mon, 28 Dec 2026 20:36:46 GMT</pubDate>
-      <sparkle:releaseNotesLink>https://github.com/Marcus1571/diskled-plus/releases/tag/v0.12.3</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/Marcus1571/diskled-plus/releases/download/v0.12.3/DiskLED-plus-0.12.3.dmg"
-                 sparkle:version="1203"
-                 sparkle:shortVersionString="0.12.3"
-                 sparkle:edSignature="RaQtyrCWiLdPpl471A0OwfgbqCgvIxlHdAGQfpNrLzvwPMKI8/+ac5Z2NsdD85MTckGRooAVwp7GgILYA2lrAQ=="
-                 length="1748232"
+      <title>Version 0.12.4</title>
+      <pubDate>Mon, 28 Dec 2026 20:42:56 GMT</pubDate>
+      <sparkle:releaseNotesLink>https://github.com/Marcus1571/diskled-plus/releases/tag/v0.12.4</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/Marcus1571/diskled-plus/releases/download/v0.12.4/DiskLED-plus-0.12.4.dmg"
+                 sparkle:version="1204"
+                 sparkle:shortVersionString="0.12.4"
+                 sparkle:edSignature="9PiBH92c6CulqEyvT8WNrUQRJ1PnMVSBRma9jurSPLi4hANSl/cr3ZtCwJ2IPZtv7tMGzZkwr5A1YGupQ8fzAg=="
+                 length="1750869"
                  type="application/octet-stream" />
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
     </item>
